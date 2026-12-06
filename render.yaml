@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: saveit-bale
+    runtime: python
+    region: frankfurt
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: DL_PLATFORM
+        value: bale
+      - key: DL_BALE_LIMIT_MB
+        value: "49"
+      - key: DL_BALE_BOT_TOKEN
+        sync: false
+      - key: SAVEIT_OWNER_ID
+        sync: false
